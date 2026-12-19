@@ -127,8 +127,15 @@ struct MenuView: View {
                     utility.stopBackup()
                 }
             } label: {
-                Label("button_startbackup", systemSymbol: utility.isIdle ? .playFill : .stopFill)
+                if utility.isIdle {
+                    Label("button_startbackup", systemSymbol: .playFill)
+                } else {
+                    Label("button_cancel_backup", systemSymbol: .stopFill)
+                }
             }
+            .help(LocalizedStringKey(utility.isIdle ? "button_startbackup" : "button_cancel_backup"))
+            .circularIconButton()
+            .controlSize(.large)
             .focusable(false)
             toolbarStatus
             Spacer()
@@ -136,11 +143,9 @@ struct MenuView: View {
             toolbarMenu
         }
         .lineLimit(1)
-        .imageScale(.large)
         .labelStyle(.iconOnly)
-        .buttonStyle(.custom)
-        .padding(.horizontal)
-        .frame(height: 42)
+        .padding(.horizontal, 10)
+        .frame(height: 48)
         .frame(maxWidth: .infinity)
         .background(Material.bar, in: .rect)
         .overlay(alignment: .top) {
@@ -243,20 +248,15 @@ struct MenuView: View {
             }
             .keyboardShortcut("q", modifiers: .command)
         } label: {
-            Label {
-                Text("settings_button_settings")
-            } icon: {
-                Image(.iconPlain)
-                    .shadow(
-                        color: .black.opacity(0.8),
-                        radius: 0.5,
-                        x: 0,
-                        y: 0.5
-                    )
-            }
+            Label("button_more", systemSymbol: .ellipsis)
         }
+        .menuStyle(.button)
+        .menuIndicator(.hidden)
+        .help("button_more")
+        .circularIconButton()
+        .controlSize(.large)
+        .fixedSize()
         .focusable(false)
-        .buttonStyle(.plain)
     }
 
     /// Formats the auto backup interval using the largest units that fit exactly,

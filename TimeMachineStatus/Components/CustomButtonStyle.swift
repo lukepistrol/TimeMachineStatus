@@ -37,3 +37,12 @@ struct CustomButtonStyle: ButtonStyle {
 extension ButtonStyle where Self == CustomButtonStyle {
     static var custom: CustomButtonStyle { CustomButtonStyle() }
 }
+
+extension View {
+    /// Small round icon button in the standard bordered look (works on macOS 15 and later).
+    func circularIconButton() -> some View {
+        self
+            .buttonStyle(.bordered)
+            .buttonBorderShape(.circle)
+    }
+}
