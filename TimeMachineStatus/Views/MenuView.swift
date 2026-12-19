@@ -77,13 +77,9 @@ struct MenuView: View {
                         .padding(10)
                         .card(.background.secondary)
                         if let interval = preferences.autoBackupInterval, autoBackup {
-                            let measurement = Measurement(
-                                value: Double(interval),
-                                unit: UnitDuration.seconds
-                            ).converted(to: .hours)
                             LabeledContent(
                                 "general_info_interval",
-                                value: measurement.formatted(.measurement(width: .wide))
+                                value: Self.formattedInterval(seconds: interval)
                             )
                             .padding(10)
                             .card(.background.secondary)
@@ -261,6 +257,16 @@ struct MenuView: View {
         }
         .focusable(false)
         .buttonStyle(.plain)
+    }
+
+    /// Formats the auto backup interval using the largest units that fit exactly,
+    /// e.g. 604800 s -> "1 week", 86400 s -> "1 day", 129600 s -> "1 day, 12 hours".
+    static func formattedInterval(seconds: Int) -> String {
+        let formatter = DateComponentsFormatter()
+        formatter.unitsStyle = .full
+        formatter.allowedUnits = [.weekOfMonth, .day, .hour, .minute, .second]
+        formatter.zeroFormattingBehavior = .dropAll
+        return formatter.string(from: TimeInterval(seconds)) ?? "\(seconds) s"
     }
 }
 
