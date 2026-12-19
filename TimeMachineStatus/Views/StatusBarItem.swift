@@ -11,6 +11,7 @@
 
 import Combine
 import Logging
+import SFSafeSymbols
 import SwiftUI
 
 struct ItemSizePreferenceKey: PreferenceKey {
@@ -60,33 +61,32 @@ struct StatusBarItem: View {
 
     private let log = Logger(label: "\(Bundle.identifier).StatusBarItem")
 
+    // The menu bar item is drawn with AppKit views (template symbol image and
+    // label-colored text) instead of SwiftUI `Image`/`Text`. Only those get the
+    // system's vibrancy treatment, which dims status items on the menu bar of an
+    // inactive display, like every other menu bar extra.
     private var mainContent: some View {
         HStack(spacing: spacing) {
             if utility.isIdle {
-                Image(
-                    systemSymbol: utility.hasFailedBackup ? .exclamationmarkArrowCirclepath : .clockArrowCirclepath
+                MenuBarSymbol(
+                    symbol: utility.hasFailedBackup ? .exclamationmarkArrowCirclepath : .clockArrowCirclepath,
+                    bold: boldIcon,
+                    animated: false
                 )
-                .font(.body.weight(boldIcon ? .bold : .medium))
             } else {
-                if animateIcon {
-                    AnimatedIcon()
-                        .font(.body.weight(boldIcon ? .bold : .medium))
-                } else {
-                    Image(systemSymbol: .arrowTriangle2Circlepath)
-                        .font(.body.weight(boldIcon ? .bold : .medium))
-                }
+                MenuBarSymbol(symbol: .arrowTriangle2Circlepath, bold: boldIcon, animated: animateIcon)
             }
             if showStatus, !utility.isIdle {
-                Text(utility.status.shortStatusString)
-                    .font(.caption2.weight(boldFont ? .bold : .medium))
+                MenuBarLabel(text: utility.status.shortStatusString, bold: boldFont)
             }
             if let percentage = utility.status.progessPercentage, showPercentage {
-                Text(percentage, format: .percent.precision(.fractionLength(0)))
-                    .font(.caption2.weight(boldFont ? .bold : .medium))
-                    .monospacedDigit()
+                MenuBarLabel(
+                    text: percentage.formatted(.percent.precision(.fractionLength(0))),
+                    bold: boldFont,
+                    monospacedDigits: true
+                )
             }
         }
-        .foregroundStyle(Color.menuBarForeground)
     }
 
     var body: some View {
@@ -120,14 +120,97 @@ struct StatusBarItem: View {
                 #endif
             }
     }
+}
 
-    struct AnimatedIcon: View {
-        @State private var isAnimating = false
+/// SF Symbol drawn as an AppKit template image, so the menu bar can tint and dim it.
+private struct MenuBarSymbol: NSViewRepresentable {
+    let symbol: SFSymbol
+    let bold: Bool
+    let animated: Bool
 
-        var body: some View {
-            Image(systemSymbol: .arrowTriangle2Circlepath)
-                .symbolEffect(.rotate.byLayer, options: .repeat(.continuous))
+    final class Coordinator {
+        var isAnimating = false
+    }
+
+    func makeCoordinator() -> Coordinator { Coordinator() }
+
+    func makeNSView(context: Context) -> NSImageView {
+        let view = NSImageView()
+        view.imageScaling = .scaleNone
+        view.setContentHuggingPriority(.required, for: .horizontal)
+        view.setContentHuggingPriority(.required, for: .vertical)
+        return view
+    }
+
+    func updateNSView(_ view: NSImageView, context: Context) {
+        let config = NSImage.SymbolConfiguration(textStyle: .body)
+            .applying(.init(pointSize: 0, weight: bold ? .bold : .medium))
+        let image = NSImage(systemSymbolName: symbol.rawValue, accessibilityDescription: nil)?
+            .withSymbolConfiguration(config)
+        image?.isTemplate = true
+        if view.image?.name() != image?.name() || view.symbolConfiguration != config {
+            view.image = image
+            view.symbolConfiguration = config
         }
+        if animated != context.coordinator.isAnimating {
+            context.coordinator.isAnimating = animated
+            if animated {
+                view.addSymbolEffect(.rotate.byLayer, options: .repeat(.continuous))
+            } else {
+                view.removeAllSymbolEffects()
+            }
+        }
+    }
+
+    func sizeThatFits(_ proposal: ProposedViewSize, nsView: NSImageView, context: Context) -> CGSize? {
+        nsView.image?.size
+    }
+}
+
+/// Text drawn as an AppKit template image, so the menu bar can tint and dim it.
+/// (An `NSTextField` inside the hosting view does not get dimmed.)
+private struct MenuBarLabel: NSViewRepresentable {
+    let text: String
+    let bold: Bool
+    var monospacedDigits: Bool = false
+
+    func makeNSView(context: Context) -> NSImageView {
+        let view = NSImageView()
+        view.imageScaling = .scaleNone
+        view.setContentHuggingPriority(.required, for: .horizontal)
+        view.setContentHuggingPriority(.required, for: .vertical)
+        return view
+    }
+
+    func updateNSView(_ view: NSImageView, context: Context) {
+        let key = "\(text)|\(bold)|\(monospacedDigits)"
+        guard view.identifier?.rawValue != key else { return }
+        view.identifier = .init(key)
+        view.image = Self.render(text: text, font: font)
+    }
+
+    func sizeThatFits(_ proposal: ProposedViewSize, nsView: NSImageView, context: Context) -> CGSize? {
+        nsView.image?.size
+    }
+
+    private var font: NSFont {
+        let size = NSFont.preferredFont(forTextStyle: .caption2).pointSize
+        let weight: NSFont.Weight = bold ? .bold : .medium
+        return monospacedDigits
+            ? NSFont.monospacedDigitSystemFont(ofSize: size, weight: weight)
+            : NSFont.systemFont(ofSize: size, weight: weight)
+    }
+
+    private static func render(text: String, font: NSFont) -> NSImage {
+        let string = NSAttributedString(string: text, attributes: [.font: font, .foregroundColor: NSColor.black])
+        let bounds = string.boundingRect(with: .zero, options: [.usesLineFragmentOrigin])
+        let size = NSSize(width: ceil(bounds.width), height: ceil(bounds.height))
+        let image = NSImage(size: size, flipped: false) { rect in
+            string.draw(in: rect)
+            return true
+        }
+        image.isTemplate = true
+        return image
     }
 }
 

@@ -20,7 +20,7 @@ var isPreview: Bool {
 class AppDelegate: NSObject, NSApplicationDelegate {
 
     var statusItem: NSStatusItem?
-    var hostingView: NSHostingView<StatusBarItem>?
+    var hostingView: VibrantHostingView<StatusBarItem>?
 
     private lazy var popover: NSPopover = {
         let menuView = MenuView(utility: utility, updater: updaterController.updater)
@@ -81,7 +81,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func setupStatusItem() {
         let itemView = StatusBarItem(sizePassthrough: sizePassthrough, utility: utility)
-        let hostingView = NSHostingView(rootView: itemView)
+        let hostingView = VibrantHostingView(rootView: itemView)
         hostingView.frame = .init(x: 0, y: 0, width: 80, height: 24)
         let statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         statusItem.button?.frame = hostingView.frame
@@ -116,6 +116,12 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             }
         }
     }
+}
+
+/// Hosting view for the status item. Allowing vibrancy lets the menu bar apply its
+/// usual tinting to the item, including dimming it on an inactive display.
+final class VibrantHostingView<Content: View>: NSHostingView<Content> {
+    override var allowsVibrancy: Bool { true }
 }
 
 // MARK: - Sparkle
