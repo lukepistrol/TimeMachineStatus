@@ -69,7 +69,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Backup auf \"%@\" starten"
+            "value" : "Backup auf „%@“ starten"
           }
         },
         "en" : {
@@ -92,7 +92,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Time Machine Backups durchsuchen"
+            "value" : "Time Machine-Backups durchsuchen"
           }
         },
         "en" : {
@@ -114,7 +114,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Neues Feedback senden..."
+            "value" : "Fehler melden oder Funktion vorschlagen …"
           }
         },
         "en" : {
@@ -136,7 +136,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Buy Me a Coffee..."
+            "value" : "Buy Me a Coffee …"
           }
         },
         "en" : {
@@ -158,7 +158,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Backup Abbrechen"
+            "value" : "Backup abbrechen"
           }
         },
         "en" : {
@@ -203,7 +203,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Feedback senden..."
+            "value" : "Feedback senden"
           }
         },
         "en" : {
@@ -225,7 +225,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "GitHub Sponsors..."
+            "value" : "GitHub Sponsors …"
           }
         },
         "en" : {
@@ -293,7 +293,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "System Einstellungen Öffnen"
+            "value" : "Systemeinstellungen öffnen"
           }
         },
         "en" : {
@@ -316,7 +316,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Schließen"
+            "value" : "Beenden"
           }
         },
         "en" : {
@@ -362,7 +362,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Info Anzeigen"
+            "value" : "Info anzeigen"
           }
         },
         "en" : {
@@ -385,7 +385,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Backup Starten"
+            "value" : "Backup starten"
           }
         },
         "en" : {
@@ -407,7 +407,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Unterstütze den Entwickler..."
+            "value" : "Projekt unterstützen"
           }
         },
         "en" : {
@@ -430,7 +430,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Time Machine Einstellungen"
+            "value" : "Time Machine-Einstellungen …"
           }
         },
         "en" : {
@@ -452,7 +452,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Offene Tickets durchsuchen..."
+            "value" : "Offene Issues ansehen …"
           }
         },
         "en" : {
@@ -542,7 +542,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fehler Code"
+            "value" : "Fehlercode"
           }
         },
         "en" : {
@@ -679,7 +679,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anzahl an Sicherungen"
+            "value" : "Anzahl Backups"
           }
         },
         "en" : {
@@ -702,7 +702,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Quota"
+            "value" : "Kontingent"
           }
         },
         "en" : {
@@ -794,7 +794,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Letztes Backup fehlgeschlagen (%lld). TimeMachine Einstellungen öffnen um mehr zu erfahren."
+            "value" : "Letztes Backup fehlgeschlagen (%lld). Details findest du in den Time Machine-Einstellungen."
           }
         },
         "en" : {
@@ -816,7 +816,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Keine Speicherplatz Informationen verfügbar"
+            "value" : "Keine Informationen zum Speicherplatz verfügbar"
           }
         },
         "en" : {
@@ -1569,7 +1569,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die \"%@\" Datei auswählen"
+            "value" : "Datei „%@“ auswählen"
           }
         },
         "en" : {
@@ -1636,7 +1636,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "TimeMachineStatus benötigt Vollzugriff auf die Festplatte um Time Machine Einstellungen zu lesen.\n\nBitte erlauben Sie den Zugriff in _System Einstellungen > Datenshutz & Sicherheit > Festplattenvollzugriff_."
+            "value" : "TimeMachineStatus benötigt den Festplattenvollzugriff, um die Time Machine-Einstellungen zu lesen.\n\nBitte erlaube den Zugriff unter _Systemeinstellungen > Datenschutz & Sicherheit > Festplattenvollzugriff_."
           }
         },
         "en" : {
@@ -1751,7 +1751,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Backup Intervall"
+            "value" : "Backup-Intervall"
           }
         },
         "en" : {
@@ -1774,7 +1774,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Benötigt Stromversorgung"
+            "value" : "Nur mit Netzteil"
           }
         },
         "en" : {
@@ -1843,7 +1843,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pfade Überspringen"
+            "value" : "Ausgeschlossene Pfade"
           }
         },
         "en" : {
@@ -1866,7 +1866,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Leer"
+            "value" : "Keine"
           }
         },
         "en" : {
@@ -1889,7 +1889,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Datenträger Image Name"
+            "value" : "Image-Volume"
           }
         },
         "en" : {
@@ -1934,7 +1934,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Backup auf \"%@\" läuft..."
+            "value" : "Backup auf „%@“ läuft …"
           }
         },
         "en" : {
@@ -1957,7 +1957,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Initialisiere…"
+            "value" : "Wird initialisiert …"
           }
         },
         "en" : {
@@ -1980,7 +1980,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ auf \"%2$@\""
+            "value" : "%1$@ auf „%2$@“"
           }
         },
         "en" : {
@@ -2003,7 +2003,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nächstes automatische Backup %@"
+            "value" : "Nächstes automatisches Backup %@"
           }
         },
         "en" : {
@@ -2048,7 +2048,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Destinationen"
+            "value" : "Backup-Volumes"
           }
         },
         "en" : {
@@ -2093,7 +2093,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nach Updates suchen..."
+            "value" : "Nach Updates suchen …"
           }
         },
         "en" : {
@@ -2229,7 +2229,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hintergrund Farbe"
+            "value" : "Hintergrundfarbe"
           }
         },
         "en" : {
@@ -2297,7 +2297,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ecken Radius"
+            "value" : "Eckenradius"
           }
         },
         "en" : {
@@ -2320,7 +2320,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fetsplattenvollzugriff ist notwendig um Time Machine Einstellungen zu lesen."
+            "value" : "Der Festplattenvollzugriff ist nötig, um die Time Machine-Einstellungen zu lesen."
           }
         },
         "en" : {
@@ -2388,7 +2388,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bei Login starten"
+            "value" : "Bei der Anmeldung öffnen"
           }
         },
         "en" : {
@@ -2410,7 +2410,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "TimeMachineStatus muss in Systemeinstellungen > Allgemein > Anmeldeobjekte aktiviert sein."
+            "value" : "TimeMachineStatus muss unter Systemeinstellungen > Allgemein > Anmeldeobjekte aktiviert sein."
           }
         },
         "en" : {
@@ -2521,7 +2521,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Damit TimeMachineStatus funktioniert, ist Zugriff auf die Time Machine Einstellungsdatei erforderlich."
+            "value" : "TimeMachineStatus braucht Zugriff auf die Einstellungsdatei von Time Machine."
           }
         },
         "en" : {
@@ -2635,7 +2635,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Menu Bar Item"
+            "value" : "Menüleistensymbol"
           }
         },
         "en" : {
