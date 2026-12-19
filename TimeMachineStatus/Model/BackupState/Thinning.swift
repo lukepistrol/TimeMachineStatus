@@ -34,11 +34,11 @@ extension BackupState {
         }
 
         override var statusString: String {
-            "Thinning Backup Image"
+            String(localized: "status_thinning", defaultValue: "Thinning Backup Image")
         }
 
         override var shortStatusString: String {
-            "Thinning"
+            String(localized: "status_thinning_short", defaultValue: "Thinning")
         }
     }
 }

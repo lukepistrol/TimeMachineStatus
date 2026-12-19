@@ -31,11 +31,11 @@ extension BackupState {
         }
 
         override var statusString: String {
-            "Finding Backup Volume"
+            String(localized: "status_finding_volume", defaultValue: "Finding Backup Volume")
         }
 
         override var shortStatusString: String {
-            "Finding"
+            String(localized: "status_finding_volume_short", defaultValue: "Finding")
         }
     }
 }

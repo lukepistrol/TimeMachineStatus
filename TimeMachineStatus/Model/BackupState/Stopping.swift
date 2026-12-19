@@ -34,7 +34,7 @@ extension BackupState {
         }
 
         override var statusString: String {
-            "Stopping"
+            String(localized: "status_stopping", defaultValue: "Stopping")
         }
 
         override var shortStatusString: String {

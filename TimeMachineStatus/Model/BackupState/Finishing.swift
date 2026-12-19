@@ -18,7 +18,7 @@ extension BackupState {
         }
 
         override var statusString: String {
-            "Finishing"
+            String(localized: "status_finishing", defaultValue: "Finishing")
         }
 
         override fileprivate init(

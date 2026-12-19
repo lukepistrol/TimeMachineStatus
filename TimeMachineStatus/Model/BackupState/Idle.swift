@@ -30,11 +30,11 @@ extension BackupState {
         let clientID: String
 
         override var statusString: String {
-            "Idle"
+            String(localized: "status_idle", defaultValue: "Idle")
         }
 
         override var shortStatusString: String {
-            "Idle"
+            String(localized: "status_idle", defaultValue: "Idle")
         }
     }
 }
