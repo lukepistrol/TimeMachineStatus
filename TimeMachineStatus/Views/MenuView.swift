@@ -60,11 +60,9 @@ struct MenuView: View {
     private var generalInfoSection: some View {
         if let preferences = utility.preferences {
             ExpandableSection(expanded: false) {
-                VStack {
+                InfoCard {
                     if let volumeName = preferences.localizedDiskImageVolumeName {
                         LabeledContent("general_info_volumename", value: volumeName)
-                            .padding(10)
-                            .card(.background.secondary)
                     }
                     if let autoBackup = preferences.autoBackup {
                         LabeledContent("general_info_autobackup") {
@@ -74,19 +72,11 @@ struct MenuView: View {
                                 Text("general_info_autobackup_disabled")
                             }
                         }
-                        .padding(10)
-                        .card(.background.secondary)
                         if let interval = preferences.autoBackupInterval, autoBackup {
-                            let measurement = Measurement(
-                                value: Double(interval),
-                                unit: UnitDuration.seconds
-                            ).converted(to: .hours)
                             LabeledContent(
                                 "general_info_interval",
-                                value: measurement.formatted(.measurement(width: .wide))
+                                value: Self.formattedInterval(seconds: interval)
                             )
-                            .padding(10)
-                            .card(.background.secondary)
                         }
                     }
                     if let requiresACPower = preferences.requiresACPower {
@@ -97,14 +87,15 @@ struct MenuView: View {
                                 Text("general_info_requirespower_false")
                             }
                         }
-                        .padding(10)
-                        .card(.background.secondary)
                     }
                     LabeledContent("general_info_skippaths") {
                         VStack(alignment: .trailing, spacing: 4) {
                             if let skipPaths = preferences.skipPaths {
                                 ForEach(skipPaths, id: \.self) { path in
-                                    Text(path)
+                                    Text(verbatim: (path as NSString).abbreviatingWithTildeInPath)
+                                        .lineLimit(1)
+                                        .truncationMode(.middle)
+                                        .help(path)
                                 }
                             } else {
                                 Text("general_info_skippaths_empty")
@@ -112,8 +103,6 @@ struct MenuView: View {
                             }
                         }
                     }
-                    .padding(10)
-                    .card(.background.secondary)
                 }
             } header: {
                 Text("section_general_info")
@@ -131,8 +120,15 @@ struct MenuView: View {
                     utility.stopBackup()
                 }
             } label: {
-                Label("button_startbackup", systemSymbol: utility.isIdle ? .playFill : .stopFill)
+                if utility.isIdle {
+                    Label("button_startbackup", systemSymbol: .playFill)
+                } else {
+                    Label("button_cancel_backup", systemSymbol: .stopFill)
+                }
             }
+            .help(LocalizedStringKey(utility.isIdle ? "button_startbackup" : "button_cancel_backup"))
+            .circularIconButton()
+            .controlSize(.large)
             .focusable(false)
             toolbarStatus
             Spacer()
@@ -140,11 +136,9 @@ struct MenuView: View {
             toolbarMenu
         }
         .lineLimit(1)
-        .imageScale(.large)
         .labelStyle(.iconOnly)
-        .buttonStyle(.custom)
-        .padding(.horizontal)
-        .frame(height: 42)
+        .padding(.horizontal, 10)
+        .frame(height: 48)
         .frame(maxWidth: .infinity)
         .background(Material.bar, in: .rect)
         .overlay(alignment: .top) {
@@ -247,20 +241,25 @@ struct MenuView: View {
             }
             .keyboardShortcut("q", modifiers: .command)
         } label: {
-            Label {
-                Text("settings_button_settings")
-            } icon: {
-                Image(.iconPlain)
-                    .shadow(
-                        color: .black.opacity(0.8),
-                        radius: 0.5,
-                        x: 0,
-                        y: 0.5
-                    )
-            }
+            Label("button_more", systemSymbol: .ellipsis)
         }
+        .menuStyle(.button)
+        .menuIndicator(.hidden)
+        .help("button_more")
+        .circularIconButton()
+        .controlSize(.large)
+        .fixedSize()
         .focusable(false)
-        .buttonStyle(.plain)
+    }
+
+    /// Formats the auto backup interval using the largest units that fit exactly,
+    /// e.g. 604800 s -> "1 week", 86400 s -> "1 day", 129600 s -> "1 day, 12 hours".
+    static func formattedInterval(seconds: Int) -> String {
+        let formatter = DateComponentsFormatter()
+        formatter.unitsStyle = .full
+        formatter.allowedUnits = [.weekOfMonth, .day, .hour, .minute, .second]
+        formatter.zeroFormattingBehavior = .dropAll
+        return formatter.string(from: TimeInterval(seconds)) ?? "\(seconds) s"
     }
 }
 

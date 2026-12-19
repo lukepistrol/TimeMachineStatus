@@ -59,7 +59,6 @@ struct DestinationInfoView: View {
             }
         }
         .formStyle(.grouped)
-        .labeledContentStyle(.custom)
         .frame(width: 500)
     }
 }

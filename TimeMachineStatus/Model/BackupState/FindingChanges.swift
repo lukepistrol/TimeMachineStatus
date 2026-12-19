@@ -58,11 +58,11 @@ extension BackupState {
         let fractionOfProgressBar: Double
 
         override var statusString: String {
-            "Finding Changes"
+            String(localized: "status_finding_changes", defaultValue: "Finding Changes")
         }
 
         override var shortStatusString: String {
-            "Changes"
+            String(localized: "status_finding_changes_short", defaultValue: "Changes")
         }
     }
 }

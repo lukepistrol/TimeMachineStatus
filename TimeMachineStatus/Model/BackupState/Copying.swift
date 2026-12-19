@@ -57,11 +57,11 @@ extension BackupState {
         let progress: Progress
 
         override var statusString: String {
-            "Copying Data"
+            String(localized: "status_copying", defaultValue: "Copying Data")
         }
 
         override var shortStatusString: String {
-            "Copying"
+            String(localized: "status_copying_short", defaultValue: "Copying")
         }
     }
 }

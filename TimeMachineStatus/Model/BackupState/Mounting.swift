@@ -30,11 +30,11 @@ extension BackupState {
         }
 
         override var statusString: String {
-            "Mounting Disk Image"
+            String(localized: "status_mounting", defaultValue: "Mounting Disk Image")
         }
 
         override var shortStatusString: String {
-            "Mounting"
+            String(localized: "status_mounting_short", defaultValue: "Mounting")
         }
     }
 }

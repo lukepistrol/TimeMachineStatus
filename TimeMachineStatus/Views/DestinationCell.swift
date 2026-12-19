@@ -127,8 +127,7 @@ struct DestinationCell: View {
     private var progressIndicator: some View {
         if isActive {
             ProgressView()
-                .scaleEffect(0.4)
-                .frame(height: 20)
+                .controlSize(.small)
         }
     }
 
@@ -161,20 +160,17 @@ struct DestinationCell: View {
             Button {
                 startStopBackup()
             } label: {
-                if utility.status.activeDestinationID == dest.destinationID {
-                    Image(systemSymbol: .stopFill)
-                        .resizable()
-                        .aspectRatio(contentMode: .fit)
-                        .frame(width: 13)
+                if isActive {
+                    Label("button_cancel_backup", systemSymbol: .stopFill)
                 } else {
-                    Image(systemSymbol: .playFill)
-                        .resizable()
-                        .aspectRatio(contentMode: .fit)
-                        .frame(width: 13)
+                    Label("button_startbackup", systemSymbol: .playFill)
                 }
             }
+            .labelStyle(.iconOnly)
+            .help(LocalizedStringKey(isActive ? "button_cancel_backup" : "button_startbackup"))
+            .circularIconButton()
+            .controlSize(.small)
             .disabled(!utility.isIdle && !isActive)
-            .buttonStyle(.custom)
             .focusable(false)
         }
     }
