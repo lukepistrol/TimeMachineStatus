@@ -60,11 +60,9 @@ struct MenuView: View {
     private var generalInfoSection: some View {
         if let preferences = utility.preferences {
             ExpandableSection(expanded: false) {
-                VStack {
+                InfoCard {
                     if let volumeName = preferences.localizedDiskImageVolumeName {
                         LabeledContent("general_info_volumename", value: volumeName)
-                            .padding(10)
-                            .card(.background.secondary)
                     }
                     if let autoBackup = preferences.autoBackup {
                         LabeledContent("general_info_autobackup") {
@@ -74,15 +72,11 @@ struct MenuView: View {
                                 Text("general_info_autobackup_disabled")
                             }
                         }
-                        .padding(10)
-                        .card(.background.secondary)
                         if let interval = preferences.autoBackupInterval, autoBackup {
                             LabeledContent(
                                 "general_info_interval",
                                 value: Self.formattedInterval(seconds: interval)
                             )
-                            .padding(10)
-                            .card(.background.secondary)
                         }
                     }
                     if let requiresACPower = preferences.requiresACPower {
@@ -93,14 +87,15 @@ struct MenuView: View {
                                 Text("general_info_requirespower_false")
                             }
                         }
-                        .padding(10)
-                        .card(.background.secondary)
                     }
                     LabeledContent("general_info_skippaths") {
                         VStack(alignment: .trailing, spacing: 4) {
                             if let skipPaths = preferences.skipPaths {
                                 ForEach(skipPaths, id: \.self) { path in
-                                    Text(path)
+                                    Text(verbatim: (path as NSString).abbreviatingWithTildeInPath)
+                                        .lineLimit(1)
+                                        .truncationMode(.middle)
+                                        .help(path)
                                 }
                             } else {
                                 Text("general_info_skippaths_empty")
@@ -108,8 +103,6 @@ struct MenuView: View {
                             }
                         }
                     }
-                    .padding(10)
-                    .card(.background.secondary)
                 }
             } header: {
                 Text("section_general_info")
